@@ -1,0 +1,213 @@
+<section class="ng-section">
+  <div class="ng-container">
+    <div style="margin-bottom: 28px;">
+      <p class="ng-eyebrow">Visit Reservation</p>
+      <h1 class="ng-page-title">Book an Appointment</h1>
+      <p style="color: var(--ng-ink-secondary); margin-top: 6px;">
+        Enter patient details, choose your physician and date, and reserve an available time slot.
+      </p>
+    </div>
+
+    <div class="ng-banner ng-banner-success" ng-if="vm.confirmedBooking">
+      <div>
+        <strong>Appointment Confirmed ({{ vm.confirmedBooking.id }})</strong>
+        <p style="margin-top: 4px; font-size: 0.875rem;">
+          {{ vm.confirmedBooking.doctorName }} · {{ vm.confirmedBooking.date }} at
+          {{ vm.confirmedBooking.timeSlot }} for {{ vm.confirmedBooking.patientName }}
+        </p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="ng-btn ng-btn-primary" ng-click="vm.goToAppointments()">
+          View Appointments
+        </button>
+        <button type="button" class="ng-btn ng-btn-secondary" ng-click="vm.closeConfirmation()">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <div class="ng-banner ng-banner-error" ng-if="vm.submitError">
+      <span>{{ vm.submitError }}</span>
+    </div>
+
+    <div class="ng-booking-grid">
+      <form class="ng-card" ng-submit="vm.submitBooking()" novalidate>
+        <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">
+          Patient & Visit Details
+        </h2>
+        <p style="font-size: 0.875rem; color: var(--ng-ink-muted); margin-bottom: 22px;">
+          All fields marked with * are required to reserve your clinic time slot.
+        </p>
+
+        <div class="ng-form-grid">
+          <div class="ng-field">
+            <label class="ng-label" for="ngPatientName">Patient Full Name *</label>
+            <input
+              id="ngPatientName"
+              type="text"
+              class="ng-input"
+              ng-model="vm.form.patientName"
+              placeholder="e.g., Jordan Ellis"
+            />
+            <span class="ng-error-msg" ng-if="vm.validationErrors.patientName">
+              {{ vm.validationErrors.patientName }}
+            </span>
+          </div>
+
+          <div class="ng-field">
+            <label class="ng-label" for="ngPatientEmail">Email Address *</label>
+            <input
+              id="ngPatientEmail"
+              type="email"
+              class="ng-input"
+              ng-model="vm.form.patientEmail"
+              placeholder="e.g., jordan@example.com"
+            />
+            <span class="ng-error-msg" ng-if="vm.validationErrors.patientEmail">
+              {{ vm.validationErrors.patientEmail }}
+            </span>
+          </div>
+
+          <div class="ng-field">
+            <label class="ng-label" for="ngPatientPhone">Phone Number *</label>
+            <input
+              id="ngPatientPhone"
+              type="tel"
+              class="ng-input"
+              ng-model="vm.form.patientPhone"
+              placeholder="e.g., +91 98201 44321"
+            />
+            <span class="ng-error-msg" ng-if="vm.validationErrors.patientPhone">
+              {{ vm.validationErrors.patientPhone }}
+            </span>
+          </div>
+
+          <div class="ng-field">
+            <label class="ng-label" for="ngDoctorSelect">Select Physician *</label>
+            <select
+              id="ngDoctorSelect"
+              class="ng-select"
+              ng-model="vm.form.doctorId"
+              ng-change="vm.onDoctorOrDateChange()"
+              ng-options="doc.id as (doc.name + ' — ' + doc.specialization + ' (' + vm.formatFee(doc.consultationFee) + ')') for doc in vm.doctors"
+            ></select>
+            <span class="ng-error-msg" ng-if="vm.validationErrors.doctorId">
+              {{ vm.validationErrors.doctorId }}
+            </span>
+          </div>
+
+          <div class="ng-field">
+            <label class="ng-label" for="ngDateSelect">Appointment Date *</label>
+            <select
+              id="ngDateSelect"
+              class="ng-select"
+              ng-model="vm.form.date"
+              ng-change="vm.onDoctorOrDateChange()"
+              ng-options="d.iso as (d.label + ' (' + d.iso + ')') for d in vm.upcomingDates"
+            ></select>
+            <span class="ng-error-msg" ng-if="vm.validationErrors.date">
+              {{ vm.validationErrors.date }}
+            </span>
+          </div>
+
+          <div class="ng-field">
+            <label class="ng-label" for="ngReason">Reason for Visit (Optional)</label>
+            <input
+              id="ngReason"
+              type="text"
+              class="ng-input"
+              ng-model="vm.form.reason"
+              placeholder="e.g., Follow-up checkup"
+            />
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <p class="ng-label" style="margin-bottom: 10px;">Select Available Time Slot *</p>
+          <time-slot-selector
+            slots="vm.slots"
+            selected-slot="vm.form.timeSlot"
+            loading="vm.slotsLoading"
+            on-select="vm.selectSlot(slotTime)"
+          ></time-slot-selector>
+          <p class="ng-error-msg" ng-if="vm.validationErrors.timeSlot" style="margin-top: 8px;">
+            {{ vm.validationErrors.timeSlot }}
+          </p>
+        </div>
+
+        <div
+          style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--ng-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;"
+        >
+          <div>
+            <span style="font-size: 0.8125rem; color: var(--ng-ink-muted); display: block;">
+              Estimated Consultation Fee
+            </span>
+            <strong class="ng-mono" style="font-size: 1.125rem;">
+              {{ vm.getSelectedDoctor() ? (vm.getSelectedDoctor().consultationFee | inrCurrency) : '--' }}
+            </strong>
+          </div>
+
+          <button type="submit" class="ng-btn ng-btn-primary" ng-disabled="vm.submitting">
+            {{ vm.submitting ? 'Confirming Reservation...' : 'Confirm Appointment' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Visit Overview Sidebar -->
+      <aside class="ng-card ng-sticky-aside" ng-if="vm.getSelectedDoctor()">
+        <p class="ng-eyebrow">Reservation Summary</p>
+        <h3 style="font-size: 1.125rem; font-weight: 700;">Visit Overview</h3>
+
+        <div
+          style="display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--ng-border);"
+        >
+          <div class="ng-avatar" style="width: 56px; height: 56px;">
+            <img
+              ng-if="vm.getSelectedDoctor().image"
+              ng-src="{{ vm.getSelectedDoctor().image }}"
+              alt="{{ vm.getSelectedDoctor().name }}"
+            />
+            <span ng-if="!vm.getSelectedDoctor().image">{{ vm.getSelectedDoctor().initials }}</span>
+          </div>
+          <div>
+            <p style="font-weight: 700;">{{ vm.getSelectedDoctor().name }}</p>
+            <p style="font-size: 0.875rem; color: var(--ng-primary); font-weight: 600;">
+              {{ vm.getSelectedDoctor().specialization }}
+            </p>
+          </div>
+        </div>
+
+        <div
+          style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; color: var(--ng-ink-secondary);"
+        >
+          <div>Date: <strong>{{ vm.form.date || 'Select a date' }}</strong></div>
+          <div>
+            Time: <strong class="ng-mono">{{ vm.form.timeSlot || 'Select a time slot' }}</strong>
+          </div>
+          <div>Location: {{ vm.getSelectedDoctor().clinicLocation }}</div>
+        </div>
+
+        <div
+          style="margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--ng-bg-sky); border: 1px solid var(--ng-border-sky); display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem;"
+        >
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ng-ink-secondary);">Consultation Fee</span>
+            <span class="ng-mono">{{ vm.getSelectedDoctor().consultationFee | inrCurrency }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ng-ink-secondary);">Facility & Booking Fee</span>
+            <span class="ng-mono">₹0</span>
+          </div>
+          <div
+            style="margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--ng-border-sky); display: flex; justify-content: space-between; font-weight: 700;"
+          >
+            <span>Total Estimated Due</span>
+            <span class="ng-mono" style="color: var(--ng-primary-hover);">
+              {{ vm.getSelectedDoctor().consultationFee | inrCurrency }}
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

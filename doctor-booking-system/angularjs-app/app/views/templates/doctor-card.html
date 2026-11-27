@@ -1,0 +1,42 @@
+<article class="ng-card ng-doc-card">
+  <div>
+    <div class="ng-doc-head">
+      <div class="ng-avatar">
+        <img
+          ng-if="doctor.image && !imgFailed"
+          ng-src="{{ doctor.image }}"
+          alt="{{ doctor.name }}"
+        />
+        <span ng-if="!doctor.image || imgFailed">{{ doctor.initials }}</span>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.0625rem; font-weight: 700;">{{ doctor.name }}</h3>
+        <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">{{ doctor.credentials }}</p>
+        <div class="ng-meta-line">
+          <span style="color: var(--ng-primary); font-weight: 600;">{{ doctor.specialization }}</span>
+          <span aria-hidden="true">·</span>
+          <span class="ng-mono">{{ doctor.experienceYears }} yrs exp</span>
+          <span aria-hidden="true">·</span>
+          <span class="ng-mono">{{ doctor.rating.toFixed(1) }} ({{ doctor.reviewCount }})</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 14px; font-size: 0.875rem; color: var(--ng-ink-secondary); line-height: 1.55;">
+      {{ doctor.bio }}
+    </p>
+  </div>
+
+  <div class="ng-doc-footer">
+    <div>
+      <span style="font-size: 0.75rem; color: var(--ng-ink-muted); display: block;">Consultation Fee</span>
+      <strong class="ng-mono" style="font-size: 1rem;">{{ doctor.consultationFee | inrCurrency }}</strong>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <a ng-href="#!/doctors/{{ doctor.id }}" class="ng-btn ng-btn-secondary">View Profile</a>
+      <a ng-href="#!/book/{{ doctor.id }}" class="ng-btn ng-btn-primary">Book</a>
+    </div>
+  </div>
+</article>

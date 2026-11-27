@@ -1,0 +1,170 @@
+<div>
+  <section class="ng-hero-band">
+    <div class="ng-container">
+      <div class="ng-hero-grid">
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <p class="ng-eyebrow">AngularJS 1.x Scheduling Portal</p>
+          <h1 class="ng-hero-title">Book trusted specialist care without waiting on hold</h1>
+          <p style="color: var(--ng-ink-secondary); font-size: 1.0625rem; margin-top: 16px; max-width: 54ch;">
+            Explore board-certified physicians across six clinical departments, inspect live
+            appointment openings, and manage your upcoming visits seamlessly.
+          </p>
+
+          <form
+            ng-submit="vm.submitSearch()"
+            style="display: flex; gap: 10px; margin-top: 24px; max-width: 540px;"
+          >
+            <input
+              type="search"
+              class="ng-input"
+              ng-model="vm.searchQuery"
+              placeholder="Search doctor name or specialty..."
+              aria-label="Search doctors"
+            />
+            <button type="submit" class="ng-btn ng-btn-primary">Search</button>
+          </form>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 20px;">
+            <a href="#!/doctors" class="ng-btn ng-btn-secondary">Browse All Physicians</a>
+            <a
+              href="/"
+              ng-if="vm.isEmbedded"
+              style="font-size: 0.875rem; font-weight: 600; color: var(--ng-primary);"
+            >
+              Switch to React JS Version →
+            </a>
+          </div>
+        </div>
+
+        <div class="ng-hero-media">
+          <img
+            src="assets/images/hero_medical_center_1795781649108.jpg"
+            alt="CareBridge Medical Center sunlit atrium"
+          />
+        </div>
+      </div>
+
+      <div class="ng-kpi-strip">
+        <div class="ng-kpi-cell">
+          <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Active Specialists</p>
+          <p class="ng-mono" style="font-size: 1.5rem; font-weight: 700; margin-top: 4px;">
+            {{ vm.allDoctorsCount }} Physicians
+          </p>
+        </div>
+        <div class="ng-kpi-cell">
+          <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Clinical Departments</p>
+          <p class="ng-mono" style="font-size: 1.5rem; font-weight: 700; margin-top: 4px;">
+            6 Specialties
+          </p>
+        </div>
+        <div class="ng-kpi-cell">
+          <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Confirmed Visits</p>
+          <p class="ng-mono" style="font-size: 1.5rem; font-weight: 700; margin-top: 4px;">
+            {{ vm.confirmedCount || 0 }} Upcoming
+          </p>
+        </div>
+        <div class="ng-kpi-cell">
+          <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Scheduled Visit Fees</p>
+          <p class="ng-mono" style="font-size: 1.5rem; font-weight: 700; margin-top: 4px;">
+            {{ (vm.totalScheduledFees || 0) | inrCurrency }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Medical Specializations -->
+  <section class="ng-section ng-section-muted">
+    <div class="ng-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+        <div>
+          <p class="ng-eyebrow">Departments</p>
+          <h2 class="ng-section-title">Browse Medical Specializations</h2>
+        </div>
+        <a href="#!/doctors" style="font-size: 0.875rem; font-weight: 600; color: var(--ng-primary);">
+          View full directory →
+        </a>
+      </div>
+
+      <div class="ng-grid-3" style="gap: 16px;">
+        <button
+          type="button"
+          class="ng-specialty-btn"
+          ng-repeat="spec in vm.specializations"
+          ng-click="vm.browseDepartment(spec.name)"
+        >
+          <div class="ng-specialty-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6v12M6 12h12" />
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 700; color: var(--ng-ink);">{{ spec.name }}</h3>
+            <p style="font-size: 0.875rem; color: var(--ng-ink-secondary); margin-top: 3px;">
+              {{ spec.desc }}
+            </p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Doctors -->
+  <section class="ng-section">
+    <div class="ng-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px;">
+        <div>
+          <p class="ng-eyebrow">Physicians</p>
+          <h2 class="ng-section-title">Featured Specialists</h2>
+        </div>
+        <a href="#!/doctors" style="font-size: 0.875rem; font-weight: 600; color: var(--ng-primary);">
+          See all physicians →
+        </a>
+      </div>
+
+      <p ng-if="vm.loadingDoctors" style="color: var(--ng-ink-muted);">Loading featured specialists...</p>
+
+      <div class="ng-grid-3" ng-if="!vm.loadingDoctors">
+        <doctor-card ng-repeat="doc in vm.featuredDoctors" doctor="doc"></doctor-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Appointments -->
+  <section class="ng-section ng-section-muted">
+    <div class="ng-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px;">
+        <div>
+          <p class="ng-eyebrow">Patient Schedule</p>
+          <h2 class="ng-section-title">Upcoming Appointments</h2>
+        </div>
+        <a href="#!/appointments" style="font-size: 0.875rem; font-weight: 600; color: var(--ng-primary);">
+          Manage all appointments →
+        </a>
+      </div>
+
+      <p ng-if="vm.loadingAppointments" style="color: var(--ng-ink-muted);">Loading schedule...</p>
+
+      <div
+        class="ng-card"
+        ng-if="!vm.loadingAppointments && vm.upcomingAppointments.length === 0"
+        style="text-align: center; padding: 36px 24px;"
+      >
+        <h3 style="font-size: 1.0625rem;">No upcoming appointments</h3>
+        <p style="color: var(--ng-ink-secondary); margin: 8px 0 16px;">
+          Schedule a specialist visit to see your upcoming reservation details here.
+        </p>
+        <a href="#!/book" class="ng-btn ng-btn-primary">Book Your First Visit</a>
+      </div>
+
+      <div class="ng-grid-2" ng-if="!vm.loadingAppointments && vm.upcomingAppointments.length > 0">
+        <appointment-card
+          ng-repeat="apt in vm.upcomingAppointments"
+          appointment="apt"
+          on-cancel="vm.cancelAppointment(id)"
+          on-reschedule="vm.rescheduleAppointment(id, newDate, newTimeSlot)"
+        ></appointment-card>
+      </div>
+    </div>
+  </section>
+</div>

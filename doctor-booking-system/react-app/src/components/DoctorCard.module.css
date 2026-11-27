@@ -1,0 +1,136 @@
+/* CSS Module for DoctorCard Component */
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--cb-shadow-sm);
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  border-color: var(--cb-border-sky);
+  box-shadow: var(--cb-shadow-md);
+  transform: translateY(-2px);
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.avatarWrap {
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #e0f2fe;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.avatarFallback {
+  font-family: var(--cb-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cb-primary);
+}
+
+.identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--cb-ink);
+  line-height: 1.3;
+}
+
+.credentials {
+  font-size: 0.8125rem;
+  color: var(--cb-ink-muted);
+  margin-top: 2px;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--cb-ink-secondary);
+}
+
+.metaAccent {
+  color: var(--cb-primary);
+  font-weight: 600;
+}
+
+.bio {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--cb-ink-secondary);
+  line-height: 1.6;
+  min-height: 2.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footerRow {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cb-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feeBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.feeLabel {
+  font-size: 0.75rem;
+  color: var(--cb-ink-muted);
+}
+
+.feeValue {
+  font-family: var(--cb-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--cb-ink);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

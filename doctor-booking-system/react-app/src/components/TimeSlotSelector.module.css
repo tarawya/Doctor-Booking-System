@@ -1,0 +1,80 @@
+/* CSS Module for TimeSlotSelector Component */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slotBtn {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cb-border);
+  background-color: #ffffff;
+  color: var(--cb-ink);
+  font-family: var(--cb-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.slotBtn:hover:not(:disabled) {
+  background-color: var(--cb-bg-sky);
+  border-color: var(--cb-primary);
+  color: var(--cb-primary-hover);
+}
+
+.slotSelected {
+  background-color: var(--cb-primary);
+  border-color: var(--cb-primary);
+  color: #ffffff;
+}
+
+.slotSelected:hover:not(:disabled) {
+  background-color: var(--cb-primary-hover);
+  border-color: var(--cb-primary-hover);
+  color: #ffffff;
+}
+
+.slotBooked {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.slotStatus {
+  font-family: var(--cb-font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.8125rem;
+  color: var(--cb-ink-muted);
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

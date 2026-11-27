@@ -1,0 +1,108 @@
+<section class="ng-section">
+  <div class="ng-container">
+    <div style="margin-bottom: 18px;">
+      <a href="#!/doctors" style="font-size: 0.875rem; font-weight: 600; color: var(--ng-primary);">
+        ← Back to Physicians
+      </a>
+    </div>
+
+    <p ng-if="vm.loading" style="color: var(--ng-ink-muted);">Loading physician details...</p>
+
+    <div class="ng-banner ng-banner-error" ng-if="!vm.loading && vm.error">
+      <span>{{ vm.error }}</span>
+      <a href="#!/doctors" class="ng-btn ng-btn-secondary">Browse Doctors</a>
+    </div>
+
+    <div class="ng-detail-grid" ng-if="!vm.loading && !vm.error && vm.doctor">
+      <section class="ng-card">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--ng-border);">
+          <div class="ng-avatar" style="width: 104px; height: 104px;">
+            <img ng-if="vm.doctor.image" ng-src="{{ vm.doctor.image }}" alt="{{ vm.doctor.name }}" />
+            <span ng-if="!vm.doctor.image">{{ vm.doctor.initials }}</span>
+          </div>
+          <div>
+            <p class="ng-eyebrow">{{ vm.doctor.department }} Department</p>
+            <h1 class="ng-page-title">{{ vm.doctor.name }}</h1>
+            <p style="color: var(--ng-ink-secondary); margin-top: 4px;">
+              {{ vm.doctor.credentials }} · {{ vm.doctor.experienceYears }} years clinical experience
+            </p>
+            <p style="font-size: 0.875rem; color: var(--ng-ink-muted); margin-top: 8px;">
+              Rating {{ vm.doctor.rating.toFixed(1) }} ({{ vm.doctor.reviewCount }} reviews) ·
+              {{ vm.doctor.clinicLocation }}
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <h2 style="font-size: 1.0625rem;">Clinical Overview</h2>
+            <p style="color: var(--ng-ink-secondary); margin-top: 6px;">{{ vm.doctor.bio }}</p>
+          </div>
+          <div class="ng-grid-2" style="padding-top: 14px; border-top: 1px solid var(--ng-border);">
+            <div>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--ng-ink-muted);">Education</p>
+              <p style="font-weight: 600; margin-top: 4px;">{{ vm.doctor.education }}</p>
+              <p style="font-size: 0.875rem; color: var(--ng-ink-secondary);">
+                Residency: {{ vm.doctor.residency }}
+              </p>
+            </div>
+            <div>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--ng-ink-muted);">Consultation Details</p>
+              <p style="font-weight: 600; margin-top: 4px;">Languages: {{ vm.doctor.languages.join(', ') }}</p>
+              <p class="ng-mono" style="font-size: 0.875rem; color: var(--ng-ink-secondary);">
+                Visit Fee: {{ vm.doctor.consultationFee | inrCurrency }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ng-card ng-sticky-aside">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--ng-border);">
+          <div>
+            <h2 style="font-size: 1.125rem;">Schedule Availability</h2>
+            <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Choose date and open slot</p>
+          </div>
+          <strong class="ng-mono" style="font-size: 1.125rem; color: var(--ng-primary);">
+            {{ vm.doctor.consultationFee | inrCurrency }}
+          </strong>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <p class="ng-label" style="margin-bottom: 8px;">1. Select Date</p>
+          <div class="ng-filter-row">
+            <button
+              type="button"
+              class="ng-tab-btn"
+              ng-repeat="d in vm.doctor.availableDates"
+              ng-class="{ active: vm.selectedDate === d.iso }"
+              ng-click="vm.selectDate(d.iso)"
+            >
+              {{ d.label }}
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <p class="ng-label" style="margin-bottom: 8px;">2. Select Time Slot</p>
+          <time-slot-selector
+            slots="vm.slots"
+            selected-slot="vm.selectedSlot"
+            loading="vm.slotsLoading"
+            on-select="vm.selectSlot(slotTime)"
+          ></time-slot-selector>
+        </div>
+
+        <button
+          type="button"
+          class="ng-btn ng-btn-primary"
+          style="width: 100%; margin-top: 20px;"
+          ng-disabled="!vm.selectedDate || !vm.selectedSlot"
+          ng-click="vm.proceedToBook()"
+        >
+          {{ vm.selectedSlot ? ('Continue with ' + vm.selectedSlot) : 'Select a Time Slot to Book' }}
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>

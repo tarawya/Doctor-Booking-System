@@ -1,0 +1,73 @@
+<article class="ng-card" ng-style="{ opacity: appointment.status === 'Cancelled' ? 0.78 : 1 }">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+    <div>
+      <p class="ng-mono" style="font-size: 0.75rem; color: var(--ng-ink-muted);">
+        Booking {{ appointment.id }}
+      </p>
+      <h3 style="font-size: 1.0625rem; font-weight: 700; margin-top: 2px;">
+        {{ appointment.doctorName }}
+      </h3>
+      <p style="font-size: 0.875rem; color: var(--ng-primary); font-weight: 600;">
+        {{ appointment.specialization }}
+      </p>
+    </div>
+
+    <span
+      style="font-size: 0.8125rem; font-weight: 700;"
+      ng-style="{ color: appointment.status === 'Cancelled' ? 'var(--ng-danger)' : 'var(--ng-success)' }"
+    >
+      {{ appointment.status }}
+    </span>
+  </div>
+
+  <div class="ng-apt-meta-grid">
+    <div>Date: <strong>{{ appointment.date }}</strong></div>
+    <div>Time: <strong class="ng-mono">{{ appointment.timeSlot }}</strong></div>
+    <div>Location: {{ appointment.clinicLocation }}</div>
+    <div>
+      Patient: <strong>{{ appointment.patientName }}</strong> ·
+      <span class="ng-mono">{{ appointment.consultationFee | inrCurrency }}</span>
+    </div>
+  </div>
+
+  <div
+    ng-if="editing && appointment.status !== 'Cancelled'"
+    style="margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--ng-bg-sky); border: 1px solid var(--ng-border-sky); display: flex; flex-direction: column; gap: 10px;"
+  >
+    <strong style="font-size: 0.8125rem;">Reschedule Visit</strong>
+    <select
+      class="ng-select"
+      ng-model="nextDate"
+      ng-change="loadSlotsForDate(nextDate)"
+      ng-options="d.iso as (d.label + ' (' + d.iso + ')') for d in upcomingDates"
+    ></select>
+    <select
+      class="ng-select"
+      ng-model="nextTimeSlot"
+      ng-options="s.time as s.time for s in availableSlots"
+    >
+      <option value="">Select open time...</option>
+    </select>
+    <p class="ng-error-msg" ng-if="updateError">{{ updateError }}</p>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" class="ng-btn ng-btn-primary" ng-click="saveReschedule()" ng-disabled="busy">
+        {{ busy ? 'Saving...' : 'Save Changes' }}
+      </button>
+      <button type="button" class="ng-btn ng-btn-secondary" ng-click="editing = false" ng-disabled="busy">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <div
+    ng-if="appointment.status !== 'Cancelled' && !editing"
+    style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ng-border); display: flex; gap: 10px; justify-content: flex-end;"
+  >
+    <button type="button" class="ng-btn ng-btn-secondary" ng-click="openReschedule()" ng-disabled="busy">
+      Reschedule
+    </button>
+    <button type="button" class="ng-btn ng-btn-danger" ng-click="triggerCancel()" ng-disabled="busy">
+      {{ busy ? 'Cancelling...' : 'Cancel Appointment' }}
+    </button>
+  </div>
+</article>

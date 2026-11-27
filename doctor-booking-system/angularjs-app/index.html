@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" ng-app="doctorBookingApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareBridge Medical — AngularJS 1.x Doctor Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app/css/styles.css" />
+  </head>
+  <body>
+    <div class="ng-app-shell">
+      <!-- Reusable AngularJS Navbar Directive -->
+      <care-navbar></care-navbar>
+
+      <!-- ngRoute View Container -->
+      <main class="ng-main-content" ng-view></main>
+
+      <footer class="ng-footer">
+        <div class="ng-container ng-footer-inner">
+          <div>
+            <p class="ng-footer-brand">CareBridge Medical Center</p>
+            <p class="ng-footer-sub">AngularJS 1.x Clinical Scheduling Portal</p>
+          </div>
+          <div class="ng-footer-links">
+            <a href="#!/">Home</a>
+            <a href="#!/doctors">Doctors</a>
+            <a href="#!/book">Book Visit</a>
+            <a href="#!/appointments">My Appointments</a>
+            <a href="/">React JS Edition</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- AngularJS 1.8.3 Core & ngRoute (Bundled locally for reliable offline/sandbox loading) -->
+    <script src="vendor/angular.min.js"></script>
+    <script src="vendor/angular-route.min.js"></script>
+
+    <!-- AngularJS Application Module & Route Configuration -->
+    <script src="app.js"></script>
+
+    <!-- Services (Dependency Injection) -->
+    <script src="app/services/DataService.js"></script>
+    <script src="app/services/DoctorService.js"></script>
+    <script src="app/services/AppointmentService.js"></script>
+
+    <!-- Reusable Directives -->
+    <script src="app/directives/navBarDirective.js"></script>
+    <script src="app/directives/doctorCardDirective.js"></script>
+    <script src="app/directives/timeSlotDirective.js"></script>
+    <script src="app/directives/appointmentCardDirective.js"></script>
+
+    <!-- Controllers -->
+    <script src="app/controllers/HomeController.js"></script>
+    <script src="app/controllers/DoctorsController.js"></script>
+    <script src="app/controllers/DoctorDetailsController.js"></script>
+    <script src="app/controllers/BookingController.js"></script>
+    <script src="app/controllers/AppointmentsController.js"></script>
+  </body>
+</html>

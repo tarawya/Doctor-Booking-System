@@ -1,0 +1,128 @@
+/* CSS Module for Navbar Component */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cb-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 68px;
+}
+
+.brand {
+  font-family: var(--cb-font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--cb-ink);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cb-ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.navLink:hover {
+  color: var(--cb-ink);
+  border-bottom-color: var(--cb-border-sky);
+}
+
+.navLinkActive {
+  color: var(--cb-primary);
+  font-weight: 600;
+  border-bottom-color: var(--cb-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cb-border);
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--cb-ink);
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  display: none;
+  border-top: 1px solid var(--cb-border);
+  background-color: #ffffff;
+  padding: 14px 16px 20px;
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cb-ink-secondary);
+}
+
+.mobileLinkActive {
+  background-color: var(--cb-bg-sky);
+  color: var(--cb-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    min-height: 60px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .desktopCta {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobileDrawer {
+    display: block;
+  }
+}

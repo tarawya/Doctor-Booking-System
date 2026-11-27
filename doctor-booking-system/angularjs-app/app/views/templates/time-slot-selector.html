@@ -1,0 +1,21 @@
+<div>
+  <p ng-if="loading" style="color: var(--ng-ink-muted); font-size: 0.875rem;">
+    Loading available time slots...
+  </p>
+
+  <div class="ng-slots-grid" ng-if="!loading && slots.length > 0">
+    <button
+      type="button"
+      class="ng-slot-btn"
+      ng-repeat="slot in slots"
+      ng-disabled="slot.isBooked"
+      ng-class="{ selected: selectedSlot === slot.time }"
+      ng-click="chooseSlot(slot)"
+    >
+      <span>{{ slot.time }}</span>
+      <span class="ng-slot-status">
+        {{ slot.isBooked ? 'Occupied' : (selectedSlot === slot.time ? 'Selected' : 'Available') }}
+      </span>
+    </button>
+  </div>
+</div>

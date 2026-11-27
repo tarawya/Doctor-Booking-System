@@ -1,0 +1,6 @@
+{
+  "name": "CareBridge Medical — Doctor Appointment Booking Platform",
+  "description": "Clinical appointment booking platform with doctor directory, real-time slot availability, and patient visit management built in both React JS and AngularJS 1.x.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

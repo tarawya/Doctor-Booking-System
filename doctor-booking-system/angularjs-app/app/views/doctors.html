@@ -1,0 +1,73 @@
+<section class="ng-section">
+  <div class="ng-container">
+    <div style="margin-bottom: 24px;">
+      <p class="ng-eyebrow">Medical Directory</p>
+      <h1 class="ng-page-title">Find a Specialist</h1>
+      <p style="color: var(--ng-ink-secondary); margin-top: 6px;">
+        Search by doctor name or specialization and filter by department.
+      </p>
+    </div>
+
+    <div class="ng-card" style="margin-bottom: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <input
+        type="search"
+        class="ng-input"
+        ng-model="vm.searchQuery"
+        ng-change="vm.applyFilters()"
+        placeholder="Search by physician name or specialization..."
+        aria-label="Search doctors"
+      />
+
+      <div class="ng-filter-row" role="group" aria-label="Department filters">
+        <button
+          type="button"
+          class="ng-tab-btn"
+          ng-repeat="dept in vm.departments"
+          ng-class="{ active: vm.selectedDepartment === dept }"
+          ng-click="vm.selectDepartment(dept)"
+        >
+          {{ dept }}
+        </button>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 0.875rem; color: var(--ng-ink-muted);">
+      <span class="ng-mono">
+        Showing <strong style="color: var(--ng-ink);">{{ vm.doctors.length }}</strong> physicians
+      </span>
+      <button
+        type="button"
+        ng-if="vm.searchQuery || vm.selectedDepartment !== 'All Departments'"
+        ng-click="vm.resetFilters()"
+        style="border: none; background: none; color: var(--ng-primary); font-weight: 600; cursor: pointer;"
+      >
+        Clear filters
+      </button>
+    </div>
+
+    <p ng-if="vm.loading" style="color: var(--ng-ink-muted);">Loading physicians...</p>
+
+    <div class="ng-banner ng-banner-error" ng-if="!vm.loading && vm.error">
+      <span>{{ vm.error }}</span>
+      <button type="button" class="ng-btn ng-btn-secondary" ng-click="vm.applyFilters()">Retry</button>
+    </div>
+
+    <div
+      class="ng-card"
+      ng-if="!vm.loading && !vm.error && vm.doctors.length === 0"
+      style="text-align: center; padding: 44px 24px;"
+    >
+      <h3>No matching physicians found</h3>
+      <p style="color: var(--ng-ink-secondary); margin: 8px 0 18px;">
+        Try adjusting your search query or department filter.
+      </p>
+      <button type="button" class="ng-btn ng-btn-primary" ng-click="vm.resetFilters()">
+        Reset Search & Filters
+      </button>
+    </div>
+
+    <div class="ng-grid-3" ng-if="!vm.loading && !vm.error && vm.doctors.length > 0">
+      <doctor-card ng-repeat="doc in vm.doctors" doctor="doc"></doctor-card>
+    </div>
+  </div>
+</section>

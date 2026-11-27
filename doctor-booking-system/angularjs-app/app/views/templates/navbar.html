@@ -1,0 +1,26 @@
+<header class="ng-header">
+  <div class="ng-container ng-header-inner">
+    <a href="#!/" class="ng-brand" ng-click="closeMenu()">CareBridge Medical</a>
+
+    <nav class="ng-nav" aria-label="Primary AngularJS navigation">
+      <a href="#!/" class="ng-nav-link" ng-class="{ active: isActive('/') }">Home</a>
+      <a href="#!/doctors" class="ng-nav-link" ng-class="{ active: isActive('/doctors') }">Doctors</a>
+      <a href="#!/book" class="ng-nav-link" ng-class="{ active: isActive('/book') }">Book Visit</a>
+      <a href="#!/appointments" class="ng-nav-link" ng-class="{ active: isActive('/appointments') }">Appointments</a>
+    </nav>
+
+    <div class="ng-header-actions">
+      <a href="#!/book" class="ng-btn ng-btn-primary ng-desktop-cta">Book Appointment</a>
+      <button type="button" class="ng-menu-btn" ng-click="toggleMenu()" aria-label="Toggle Menu">
+        {{ mobileMenuOpen ? 'Close' : 'Menu' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="ng-mobile-drawer" ng-if="mobileMenuOpen">
+    <a href="#!/" class="ng-mobile-link" ng-class="{ active: isActive('/') }" ng-click="closeMenu()">Home</a>
+    <a href="#!/doctors" class="ng-mobile-link" ng-class="{ active: isActive('/doctors') }" ng-click="closeMenu()">Doctors</a>
+    <a href="#!/book" class="ng-mobile-link" ng-class="{ active: isActive('/book') }" ng-click="closeMenu()">Book Visit</a>
+    <a href="#!/appointments" class="ng-mobile-link" ng-class="{ active: isActive('/appointments') }" ng-click="closeMenu()">Appointments</a>
+  </div>
+</header>

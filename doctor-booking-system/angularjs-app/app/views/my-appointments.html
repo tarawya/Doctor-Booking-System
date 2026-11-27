@@ -1,0 +1,84 @@
+<section class="ng-section">
+  <div class="ng-container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px;">
+      <div>
+        <p class="ng-eyebrow">Patient Portal</p>
+        <h1 class="ng-page-title">My Appointments</h1>
+        <p style="color: var(--ng-ink-secondary); margin-top: 6px;">
+          View your scheduled clinical visits, reschedule open times, or cancel appointments.
+        </p>
+      </div>
+
+      <a href="#!/book" class="ng-btn ng-btn-primary">Schedule New Visit</a>
+    </div>
+
+    <div class="ng-summary-strip">
+      <div class="ng-summary-cell">
+        <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Active Confirmed Visits</p>
+        <p class="ng-mono" style="font-size: 1.25rem; font-weight: 700; margin-top: 2px;">
+          {{ vm.countByStatus('Confirmed') }} Appointments
+        </p>
+      </div>
+      <div class="ng-summary-cell">
+        <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">
+          Total Scheduled Consultation Fees
+        </p>
+        <p class="ng-mono" style="font-size: 1.25rem; font-weight: 700; color: var(--ng-primary-hover); margin-top: 2px;">
+          {{ vm.getTotalScheduledFees() | inrCurrency }}
+        </p>
+      </div>
+      <div class="ng-summary-cell">
+        <p style="font-size: 0.8125rem; color: var(--ng-ink-muted);">Cancelled Visits</p>
+        <p class="ng-mono" style="font-size: 1.25rem; font-weight: 700; margin-top: 2px;">
+          {{ vm.countByStatus('Cancelled') }} Cancelled
+        </p>
+      </div>
+    </div>
+
+    <div class="ng-banner ng-banner-success" ng-if="vm.feedback">
+      <span>{{ vm.feedback }}</span>
+      <button
+        type="button"
+        ng-click="vm.dismissFeedback()"
+        style="border: none; background: none; color: inherit; font-weight: 700; cursor: pointer;"
+      >
+        Dismiss
+      </button>
+    </div>
+
+    <div class="ng-filter-row" style="margin-bottom: 22px;">
+      <button
+        type="button"
+        class="ng-tab-btn"
+        ng-repeat="tab in vm.filterTabs"
+        ng-class="{ active: vm.statusFilter === tab }"
+        ng-click="vm.setFilter(tab)"
+      >
+        {{ tab }} ({{ vm.countByStatus(tab) }})
+      </button>
+    </div>
+
+    <p ng-if="vm.loading" style="color: var(--ng-ink-muted);">Loading appointments...</p>
+
+    <div
+      class="ng-card"
+      ng-if="!vm.loading && vm.getFilteredAppointments().length === 0"
+      style="text-align: center; padding: 44px 24px;"
+    >
+      <h3>No appointments found</h3>
+      <p style="color: var(--ng-ink-secondary); margin: 8px 0 18px;">
+        Schedule a consultation with a specialist to see your visit schedule here.
+      </p>
+      <a href="#!/doctors" class="ng-btn ng-btn-primary">Browse Physicians</a>
+    </div>
+
+    <div class="ng-grid-2" ng-if="!vm.loading && vm.getFilteredAppointments().length > 0">
+      <appointment-card
+        ng-repeat="apt in vm.getFilteredAppointments() track by apt.id"
+        appointment="apt"
+        on-cancel="vm.cancelAppointment(id)"
+        on-reschedule="vm.rescheduleAppointment(id, newDate, newTimeSlot)"
+      ></appointment-card>
+    </div>
+  </div>
+</section>
